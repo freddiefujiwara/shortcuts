@@ -17,6 +17,8 @@ menu "Which one?" {
         openApp("jp.co.sony.minchalle")
     item "DeepL":
         openApp("com.linguee.DeepLMobileTranslator")
+    item "Google Tasks":
+        openApp("com.google.tasks")
     item "Releases":
         openURL("https://github.com/freddiefujiwara/shortcuts/releases/tag/latest")
 }
