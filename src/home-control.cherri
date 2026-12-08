@@ -1,14 +1,19 @@
 #define name Home control
 #define color blue
 #define glyph house
-
+#include 'actions/documents'
+#include 'actions/text'
 #include 'actions/web'
 
 menu "Which one?" {
     item "ha.ze.gs":
-        openURL("https://ha.ze.gs/")
+        @haFile = getFile("ha-url.txt")
+        @haURL = trimWhitespace("{@haFile}")
+        openURL("{@haURL}")
     item "tv.ze.gs":
-        openURL("https://tv.ze.gs/")
+        @tvFile = getFile("tv-url.txt")
+        @tvURL = trimWhitespace("{@tvFile}")
+        openURL("{@tvURL}")
     item "dearis":
         openApp("jp.co.aiphone.Refine")
     item "google home":
