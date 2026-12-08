@@ -1,0 +1,11 @@
+#define name iMessage to Gmail
+#define color blue
+#define glyph messageBubbles
+#include 'actions/documents'
+#include 'actions/text'
+#include 'actions/web'
+@tokenFile = getFile("imessage-token.txt")
+@token = trimWhitespace("{@tokenFile}")
+@sender = "{ShortcutInput['Sender']}"
+@body = "{ShortcutInput['Content']}"
+@result = jsonRequest("https://script.google.com/macros/s/AKfycbz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc/exec", "POST", {"action": "imessage_ingest", "token": "{@token}", "sender": "{@sender}", "body": "{@body}"})

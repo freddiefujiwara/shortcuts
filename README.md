@@ -42,3 +42,4 @@ Most shortcuts here are simple menus. You tap the shortcut, choose a name from t
 | `src/photo-and-video.cherri` | Photo&Video | A menu for photos and recordings: Apple Photos, Preview, Google Photos, Voice Memos, and the Picnic camera app. |
 | `src/food-and-health.cherri` | Food&health | A menu for food and health: Coke ON, wellcne, Digisma, Rakuten Healthcare, the Aeon online supermarket page, and Yoyakusuri (an app for booking medicine). |
 | `src/home-control.cherri` | Home control | A menu for things at home. It opens my home control pages (ha.ze.gs and tv.ze.gs) and apps like Google Home, SwitchBot, and IKEA Home smart. It also has a speed test page. |
+| `src/imessage-to-gmail.cherri` | iMessage to Gmail | Sends a received message to my Gmail through gmail-gas. It reads its token from `imessage-token.txt` in the Shortcuts folder in iCloud Drive, so the token is not in this repository. |
