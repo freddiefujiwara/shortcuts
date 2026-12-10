@@ -11,8 +11,6 @@ menu "Which one?" {
         openApp("com.google.photos")
     item "Voice Memo":
         openApp("com.apple.VoiceMemos")
-    item "Picnic":
-        openApp("com.estsoft.picnic")
     item "Shokz":
         openApp("com.headset.Shokz")
 }
