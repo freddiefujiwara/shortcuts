@@ -4,8 +4,12 @@
 #include 'actions/documents'
 #include 'actions/text'
 #include 'actions/web'
-@tokenFile = getFile("imessage-token.txt")
-@token = trimWhitespace("{@tokenFile}")
 @sender = "{ShortcutInput['Sender']}"
 @body = "{ShortcutInput['Content']}"
-@result = jsonRequest("https://script.google.com/macros/s/AKfycbz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc/exec", "POST", {"action": "imessage_ingest", "token": "{@token}", "sender": "{@sender}", "body": "{@body}"})
+if @sender contains "+" || @body contains "http" || @body contains "認証" || @body contains "コード" || @body contains "verification" || @body contains "code" || @body contains "ログイン" || @body contains "確認" || @body contains "利用" || @body contains "承認" || @body contains "決済" || @body contains "予約" || @body contains "配達" || @body contains "お届け" || @body contains "期限" || @body contains "登録" || @body contains "完了" || @body contains "請求" || @body contains "セキュリティ" || @body contains "ワンタイム" || @body contains "OTP" || @body contains "お知らせ" || @body contains "ご案内" || @body contains "ポイント" || @body contains "クーポン" || @body contains "発送" || @body contains "到着" || @body contains "予定" || @body contains "変更" || @body contains "キャンセル" || @body contains "支払" || @body contains "入金" || @body contains "振込" || @body contains "引き落とし" || @body contains "本人確認" || @body contains "パスコード" || @body contains "暗証" || @body contains "有効" || @body contains "お客様" || @body contains "アカウント" || @body contains "会員" || @body contains "特典" || @body contains "申込" || @body contains "手続き" || @body contains "重要" || @body contains "注意" {
+    @tokenFile = getFile("imessage-token.txt")
+    @token = trimWhitespace("{@tokenFile}")
+    @result = jsonRequest("https://script.google.com/macros/s/AKfycbz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc/exec", "POST", {"action": "imessage_ingest", "token": "{@token}", "sender": "{@sender}", "body": "{@body}"})
+} else {
+    stop()
+}
