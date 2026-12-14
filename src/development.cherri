@@ -25,4 +25,6 @@ menu "Which one?" {
         openApp("com.apple.DocumentsApp")
     item "speedtest":
         openURL("https://fiber.google.com/speedtest/")
+    item "Tailscale":
+        openApp("io.tailscale.ipn.ios")
 }
