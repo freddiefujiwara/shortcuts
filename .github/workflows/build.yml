@@ -22,6 +22,13 @@ jobs:
           sudo install -m 755 /tmp/cherri-bin/cherri /usr/local/bin/cherri
           cherri --version
 
+      - name: Restore signed shortcut cache
+        uses: actions/cache@v4
+        with:
+          path: .signed-cache
+          key: signed-${{ hashFiles('src/*.cherri', 'Makefile') }}
+          restore-keys: |
+            signed-
       - name: Build
         run: make build
 
