@@ -2,3 +2,6 @@
 *.shortcut
 src/*.plist
 src/*_processed.cherri
+
+# Signed shortcut cache (persisted by CI actions/cache)
+.signed-cache/

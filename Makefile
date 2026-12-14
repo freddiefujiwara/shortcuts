@@ -4,20 +4,42 @@
 # Output .shortcut files are written next to each source file.
 # --debug also writes a .plist next to each source, used by CI to
 # verify that the compiled shortcut actually contains actions.
-# HubSign occasionally returns a transient error, so each shortcut
-# is retried up to 5 times before giving up.
+#
+# HubSign occasionally times out or returns a transient error, and
+# signing all shortcuts on every build makes one flaky response fail
+# the whole build. Signed outputs are therefore cached in
+# $(CACHE_DIR), keyed by the Cherri version and the source content:
+# unchanged shortcuts reuse the cached signed file and only changed
+# ones go through HubSign. CI persists $(CACHE_DIR) with
+# actions/cache. Signing itself is retried up to 5 times with
+# doubling waits (5s, 10s, 20s, 40s).
 
 SOURCES := $(wildcard src/*.cherri)
+CACHE_DIR := .signed-cache
 
 .PHONY: build
 build:
+	@mkdir -p $(CACHE_DIR)
 	@for f in $(SOURCES); do \
 		echo "== $$f"; \
-		ok=0; \
-		for i in 1 2 3 4 5; do \
-			if cherri "$$f" --hubsign --debug; then ok=1; break; fi; \
-			echo "retry $$i: $$f"; \
-			sleep 5; \
-		done; \
-		[ $$ok = 1 ] || exit 1; \
+		hash=$$( (cherri --version; cat "$$f") | sha256sum | cut -d' ' -f1 ); \
+		cached="$(CACHE_DIR)/$$hash.shortcut"; \
+		rm -f src/*_unsigned.shortcut; \
+		cherri "$$f" --skip-sign --debug >/dev/null || exit 1; \
+		unsigned=$$(ls src/*_unsigned.shortcut); \
+		signed=$${unsigned%_unsigned.shortcut}.shortcut; \
+		if [ -f "$$cached" ] && [ "$$(head -c 4 "$$cached")" = "AEA1" ]; then \
+			echo "cache hit: $$f"; \
+			cp "$$cached" "$$signed"; \
+		else \
+			ok=0; delay=5; \
+			for i in 1 2 3 4 5; do \
+				if cherri "$$f" --hubsign --debug; then ok=1; break; fi; \
+				echo "retry $$i: $$f"; \
+				sleep $$delay; delay=$$((delay * 2)); \
+			done; \
+			[ $$ok = 1 ] || exit 1; \
+			cp "$$signed" "$$cached"; \
+		fi; \
+		rm -f "$$unsigned"; \
 	done
