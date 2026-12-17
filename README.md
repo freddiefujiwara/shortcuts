@@ -21,6 +21,15 @@ make build
 This builds and signs each `.cherri` file in `src/`, and writes a `.shortcut` file in the same folder.
 Send the `.shortcut` file to your iPhone and open it. The shortcut is then added to your iPhone.
 
+```sh
+make verify
+```
+
+This compiles each file without signing and checks the results.
+Pull requests run `make verify` only, because the signing service is
+sometimes slow or fails for a short time. Signing runs in
+`make build` on main, after a pull request is merged.
+
 ## How I use this repository
 
 - Changes go into main through pull requests.
