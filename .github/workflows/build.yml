@@ -23,13 +23,19 @@ jobs:
           cherri --version
 
       - name: Restore signed shortcut cache
+              if: github.event_name != 'pull_request'
         uses: actions/cache@v4
         with:
           path: .signed-cache
           key: signed-${{ hashFiles('src/*.cherri', 'Makefile') }}
           restore-keys: |
             signed-
-      - name: Build
+      -  name: Verify (pull request, no signing)
+              if: github.event_name == 'pull_request'
+              run: make  verify
+              
+      - name: Build (main and manual runs, with signing)
+              if: github.event_name != 'pull_request'
         run: make build
 
       - name: Verify outputs contain actions
@@ -52,6 +58,7 @@ jobs:
           PYEOF
 
       - name: Upload shortcuts
+       if:  github.event_name  !=  'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: shortcuts
