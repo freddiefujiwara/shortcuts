@@ -5,7 +5,10 @@
 # --debug also writes a .plist next to each source. After building,
 # tests/verify_plists.py checks those plists for the expected contents
 # (bundle IDs, URLs, file names) and for placeholders or magic links
-# that must never enter this public repository.
+# that must never enter this public repository. Before building, the
+# iMessage filter definition (tests/imessage_filter.json) is checked
+# against the generated condition in src/imessage-to-gmail.cherri and
+# its classification rule is unit-tested.
 #
 # HubSign occasionally times out or returns a transient error, and
 # signing all shortcuts on every build makes one flaky response fail
@@ -21,6 +24,8 @@ CACHE_DIR := .signed-cache
 
 .PHONY: build
 build:
+	@python3 tests/gen_imessage_filter.py --check
+	@python3 tests/test_imessage_filter.py
 	@mkdir -p $(CACHE_DIR)
 	@for f in $(SOURCES); do \
 		echo "== $$f"; \
