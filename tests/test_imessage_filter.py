@@ -3,7 +3,8 @@
 
 The shortcut itself decides on the device, so this mirrors that one
 rule -- forward when the sender contains ``senderContains`` or the
-body contains any of ``bodyContains`` -- and checks it against dummy
+body contains any of ``bodyContains``, unless the sender appears in
+the on-device exclude file -- and checks it against dummy
 messages. Fixtures are invented; never paste a real message here.
 """
 
@@ -14,7 +15,9 @@ from pathlib import Path
 DEFINITION = Path(__file__).resolve().parent / "imessage_filter.json"
 
 
-def classify(definition: dict, sender: str, body: str) -> bool:
+def classify(definition: dict, sender: str, body: str, excludes: str = "") -> bool:
+    if sender and sender in excludes:
+        return False
     if definition["senderContains"] in sender:
         return True
     return any(word in body for word in definition["bodyContains"])
@@ -39,6 +42,18 @@ CASES = [
     ("friend@example.com", "週末は家でゆっくりします", False),
 ]
 
+# (sender, body, exclude-file contents, forwarded?)
+# The excluded number is invented; the real one lives only on the phone.
+EXCLUDE_CASES = [
+    # An excluded sender is never forwarded, whatever the body.
+    ("+10000000000", "認証コードは000000です", "+10000000000\n", False),
+    ("+10000000000", "hello", "+10000000000\n", False),
+    # Other international senders are still forwarded.
+    ("+810000000000", "hello", "+10000000000\n", True),
+    # An empty exclude file excludes nobody.
+    ("+810000000000", "hello", "", True),
+]
+
 
 def main() -> int:
     definition = json.loads(DEFINITION.read_text(encoding="utf-8"))
@@ -49,12 +64,19 @@ def main() -> int:
             failures.append(
                 f"sender={sender!r} body={body!r}: expected {expected}, got {got}"
             )
+    for sender, body, excludes, expected in EXCLUDE_CASES:
+        got = classify(definition, sender, body, excludes)
+        if got != expected:
+            failures.append(
+                f"sender={sender!r} body={body!r} excludes={excludes!r}: "
+                f"expected {expected}, got {got}"
+            )
     if failures:
         print("test_imessage_filter: FAILED", file=sys.stderr)
         for failure in failures:
             print(f"  - {failure}", file=sys.stderr)
         return 1
-    print(f"test_imessage_filter: OK ({len(CASES)} cases)")
+    print(f"test_imessage_filter: OK ({len(CASES) + len(EXCLUDE_CASES)} cases)")
     return 0
 
 

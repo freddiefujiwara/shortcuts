@@ -3,7 +3,10 @@
 
 tests/imessage_filter.json is the single source of truth for which
 incoming messages "iMessage to Gmail" forwards: the sender contains
-``senderContains``, or the body contains any of ``bodyContains``.
+``senderContains``, or the body contains any of ``bodyContains`` --
+unless the sender appears in the on-device exclude file named by
+``senderExcludesFile``. That file lives only on the phone (like the
+token file), so excluded numbers never enter this public repository.
 The decision itself still runs on the device (non-matching message
 bodies never leave the phone); only the definition lives here, so
 tests/test_imessage_filter.py can test the same definition.
@@ -28,10 +31,17 @@ BEGIN = "// BEGIN GENERATED IMESSAGE FILTER"
 END = "// END GENERATED IMESSAGE FILTER"
 
 
-def condition(definition: dict) -> str:
+def condition(definition: dict) -> list[str]:
     parts = [f'@sender contains "{definition["senderContains"]}"']
     parts += [f'@body contains "{word}"' for word in definition["bodyContains"]]
-    return "if " + " || ".join(parts) + " {"
+    return [
+        f'@excludeFile = getFile("{definition["senderExcludesFile"]}")',
+        '@excludes = "{@excludeFile}"',
+        "if @excludes contains @sender {",
+        "    stop()",
+        "}",
+        "if " + " || ".join(parts) + " {",
+    ]
 
 
 def render(source: str, definition: dict) -> str:
@@ -46,7 +56,7 @@ def render(source: str, definition: dict) -> str:
         )
     if end <= begin:
         raise SystemExit("gen_imessage_filter: END marker before BEGIN marker")
-    lines[begin + 1 : end] = [condition(definition)]
+    lines[begin + 1 : end] = condition(definition)
     return "\n".join(lines) + "\n"
 
 
