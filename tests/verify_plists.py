@@ -20,7 +20,7 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 # Strings that must appear in each compiled plist. Pick things whose
 # disappearance would mean the shortcut silently lost a feature.
 EXPECTED = {
-    "Development.plist": ["io.tailscale.ipn.ios", "com.github.stormbreaker.prod"],
+    "Development.plist": ["io.tailscale.ipn.ios", "com.github.stormbreaker.prod", "dk.simonbs.Scriptable"],
     "Emergency Standby.plist": ["SetSilentModeAction"],
     "Food&health.plist": ["jp.co.medley.clinics"],
     "HTML Source Copy.plist": ["outerHTML"],
