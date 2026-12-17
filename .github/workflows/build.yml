@@ -23,7 +23,7 @@ jobs:
           cherri --version
 
       - name: Restore signed shortcut cache
-              if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request'
         uses: actions/cache@v4
         with:
           path: .signed-cache
@@ -31,11 +31,11 @@ jobs:
           restore-keys: |
             signed-
       -  name: Verify (pull request, no signing)
-              if: github.event_name == 'pull_request'
-              run: make  verify
-              
+          if: github.event_name == 'pull_request'
+           run: make  verify
+             
       - name: Build (main and manual runs, with signing)
-              if: github.event_name != 'pull_request'
+          if: github.event_name != 'pull_request'
         run: make build
 
       - name: Verify outputs contain actions
