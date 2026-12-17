@@ -31,11 +31,11 @@ jobs:
           restore-keys: |
             signed-
       - name: Verify (pull request, no signing)
-         if: github.event_name == 'pull_request'
-         run: make  verify
+        if: github.event_name == 'pull_request'
+        run: make  verify
 
       - name: Build (main and manual runs, with signing)
-         if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request'
         run: make build
 
       - name: Verify outputs contain actions
@@ -58,7 +58,7 @@ jobs:
           PYEOF
 
       - name: Upload shortcuts
-       if:  github.event_name  !=  'pull_request'
+         if:  github.event_name  !=  'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: shortcuts
