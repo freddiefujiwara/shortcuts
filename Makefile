@@ -8,7 +8,8 @@
 # that must never enter this public repository. Before building, the
 # iMessage filter definition (tests/imessage_filter.json) is checked
 # against the generated condition in src/imessage-to-gmail.cherri and
-# its classification rule is unit-tested.
+# its classification rule is unit-tested. The Scriptable widget's
+# pure logic (scriptable/SuperWidget.js) is unit-tested with Node.
 #
 # HubSign occasionally times out or returns a transient error, and
 # signing all shortcuts on every build makes one flaky response fail
@@ -26,6 +27,7 @@ CACHE_DIR := .signed-cache
 build:
 	@python3 tests/gen_imessage_filter.py --check
 	@python3 tests/test_imessage_filter.py
+	@node --test tests/scriptable.test.mjs
 	@mkdir -p $(CACHE_DIR)
 	@for f in $(SOURCES); do \
 		echo "== $$f"; \
