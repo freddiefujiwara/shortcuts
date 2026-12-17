@@ -44,22 +44,6 @@ Most shortcuts here are simple menus. You tap the shortcut, choose a name from t
 | `src/home-control.cherri` | Home control | A menu for things at home. It reads the ha.ze.gs and tv.ze.gs magic links from `ha-url.txt` and `tv-url.txt` in the Shortcuts folder in iCloud Drive, so the links are not in this repository. It also opens apps like Google Home, SwitchBot, and IKEA Home smart. |
 | `src/imessage-to-gmail.cherri` | iMessage to Gmail | Sends a received message to my Gmail through gmail-gas. It reads its token from `imessage-token.txt` in the Shortcuts folder in iCloud Drive, so the token is not in this repository. |
 
-## Scriptable widget
-
-`scriptable/SuperWidget.js` is a home-screen widget for the
-[Scriptable](https://scriptable.app/) app. It shows the next calendar
-event, the weather, tomorrow's events, and a few numbers. The data is
-still dummy data.
-
-To use it, put `scriptable/SuperWidgetLoader.js` in the Scriptable
-folder in iCloud Drive once, and point a home-screen widget at
-SuperWidgetLoader. The loader downloads the latest `SuperWidget.js`
-from the main branch of this repository each time it runs, so merging
-a pull request updates the widget on the iPhone. If the download
-fails, the loader runs the copy it saved on the last successful run.
-
-The pure logic of the widget is tested with Node:
-
-```sh
-node --test tests/scriptable.test.mjs
-```
+The Scriptable home-screen widget that used to live here moved to
+[freddiefujiwara/statusboard](https://github.com/freddiefujiwara/statusboard)
+as StatusBoard in December 2026.
