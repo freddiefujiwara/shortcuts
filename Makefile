@@ -2,8 +2,10 @@
 # Requires: cherri (https://cherrilang.org/) on PATH.
 # On non-macOS, signing is done via RoutineHub HubSign (--hubsign).
 # Output .shortcut files are written next to each source file.
-# --debug also writes a .plist next to each source, used by CI to
-# verify that the compiled shortcut actually contains actions.
+# --debug also writes a .plist next to each source. After building,
+# tests/verify_plists.py checks those plists for the expected contents
+# (bundle IDs, URLs, file names) and for placeholders or magic links
+# that must never enter this public repository.
 #
 # HubSign occasionally times out or returns a transient error, and
 # signing all shortcuts on every build makes one flaky response fail
@@ -43,3 +45,4 @@ build:
 		fi; \
 		rm -f "$$unsigned"; \
 	done
+	@python3 tests/verify_plists.py
