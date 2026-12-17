@@ -36,7 +36,7 @@ EXPECTED = {
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",
     ],
     "Silent On.plist": ["SetSilentModeAction"],
-    "iMessage to Gmail.plist": ["imessage-token.txt"],
+    "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
 
 # Strings that must appear an exact number of times.
