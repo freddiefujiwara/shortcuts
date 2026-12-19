@@ -25,4 +25,6 @@ menu "Which one?" {
         openApp("com.xingin.discover")
     item "room":
         openApp("jp.co.rakuten.ROOM")
+    item "Slack":
+        openApp("com.tinyspeck.chatlyio")
 }
