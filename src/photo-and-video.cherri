@@ -15,4 +15,6 @@ menu "Which one?" {
         openApp("com.headset.Shokz")
     item "Snapseed":
         openApp("com.niksoftware.snapseedforipad")
+    item "Canva":
+        openApp("com.canva.canvaeditor")
 }
