@@ -29,7 +29,7 @@ EXPECTED = {
     "Leave Check.plist": ["出発チェック"],
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
     "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.donki.majica"],
-    "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz"],
+    "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad"],
     "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM"],
     "Self-Dev.plist": [
         "com.google.tasks",

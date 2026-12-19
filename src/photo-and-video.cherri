@@ -13,4 +13,6 @@ menu "Which one?" {
         openApp("com.apple.VoiceMemos")
     item "Shokz":
         openApp("com.headset.Shokz")
+    item "Snapseed":
+        openApp("com.niksoftware.snapseedforipad")
 }
