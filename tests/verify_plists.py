@@ -35,6 +35,14 @@ EXPECTED = {
         "com.google.tasks",
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",
     ],
+    "Presence Test Control.plist": [
+        "presence-test-url.txt", "presence-test-device-token.txt",
+        "trip_start", "trip_stop", "Presence Test Reply",
+    ],
+    "Presence Test Reply.plist": [
+        "presence-test-url.txt", "presence-test-device-token.txt",
+        "Presence-Test:", "trip_check", "trip_submit", "capturedAt",
+    ],
     "Silent On.plist": ["SetSilentModeAction"],
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
@@ -42,11 +50,13 @@ EXPECTED = {
 # Strings that must appear an exact number of times.
 EXACT_COUNTS = {
     "iMessage to Gmail.plist": {"imessage_ingest": 1},
+    "Presence Test Reply.plist": {"trip_check": 1, "trip_submit": 1},
 }
 
 # Strings that must not appear (removed features staying removed).
 ABSENT = {
     "Photo&Video.plist": ["Picnic"],
+    "Presence Test Reply.plist": ["trip_start", "trip_stop", "is.workflow.actions.location", "is.workflow.actions.sendemail"],
 }
 
 # Patterns that must never appear in any compiled shortcut: template
@@ -60,6 +70,40 @@ FORBIDDEN = [
     r"freddiefujiwara\.com/[a-z][a-z-]*/[A-Za-z0-9_-]{16,}",
     r"[?&]token=[A-Za-z0-9_-]{8,}",
 ]
+
+
+def verify_trip_reply(actions, failures):
+    """Inspect the generated Shortcut, not merely the Cherri source."""
+    params = lambda a: a.get("WFWorkflowActionParameters", {})
+    ident = lambda a: a["WFWorkflowActionIdentifier"]
+    request_indices = [i for i, a in enumerate(actions) if ident(a).endswith(".downloadurl")]
+    if len(request_indices) != 2:
+        failures.append("Presence Test Reply: expected only check and submit HTTP actions")
+        return
+    first, second = request_indices
+    http = [params(actions[i]) for i in request_indices]
+    def fields(p):
+        return {f["WFKey"]["Value"]["string"]: f for f in p["WFJSONValues"]["Value"]["WFDictionaryFieldValueItems"]}
+    check, submit = map(fields, http)
+    if any(p.get("WFHTTPMethod") != "POST" or p.get("WFHTTPBodyType") != "JSON" for p in http):
+        failures.append("Presence Test Reply: expected JSON POST for both requests")
+    if [d["action"]["WFValue"]["Value"]["string"] for d in (check, submit)] != ["trip_check", "trip_submit"]:
+        failures.append("Presence Test Reply: check must come before submit")
+    if any(submit[k].get("WFItemType") != 3 or submit[k]["WFValue"]["Value"]["string"] != "0" for k in ("latitude", "longitude")):
+        failures.append("Presence Test Reply: only fixed numeric test coordinates are allowed")
+    guard = [params(a) for a in actions[first + 1:second]
+             if ident(a).endswith(".conditional") and params(a).get("WFControlFlowMode") == 0]
+    if not guard or guard[0].get("WFCondition") != 5 or guard[0].get("WFNumberValue") != 1 or not any(
+        ident(a).endswith(".exit") for a in actions[first + 1:second]
+    ):
+        failures.append("Presence Test Reply: missing pending guard before submit")
+    patterns = [params(a)["WFMatchTextPattern"] for a in actions[:first] if ident(a).endswith(".text.match")]
+    subject = "Presence-Test: 01234567-89ab-cdef-0123-456789abcdef"
+    url = "https://script.google.com/macros/s/EXAMPLE/exec"
+    if len(patterns) != 2 or not re.fullmatch(patterns[0], subject) or not re.fullmatch(patterns[1], url) or any(
+        re.fullmatch(patterns[0], bad) for bad in (subject + "\n", "Re: " + subject, subject + " extra")
+    ) or any(re.fullmatch(patterns[1], bad) for bad in (url + "?token=x", url.replace("google.com", "example.com"), url + "\n")):
+        failures.append("Presence Test Reply: invalid subject or trusted-endpoint validation")
 
 
 def main() -> int:
@@ -80,6 +124,11 @@ def main() -> int:
             continue
         if len(actions) < 1:
             failures.append(f"{path.name}: contains no actions")
+        if path.name == "Presence Test Reply.plist":
+            try:
+                verify_trip_reply(actions, failures)
+            except (KeyError, TypeError, IndexError, re.error):
+                failures.append(f"{path.name}: unexpected action structure")
         text = raw.decode("utf-8", errors="ignore")
         for needle in EXPECTED.get(path.name, []):
             if needle not in text:

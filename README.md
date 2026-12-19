@@ -56,3 +56,25 @@ Most shortcuts here are simple menus. You tap the shortcut, choose a name from t
 The Scriptable home-screen widget that used to live here moved to
 [freddiefujiwara/statusboard](https://github.com/freddiefujiwara/statusboard)
 as StatusBoard in December 2026.
+
+## Presence のダミー位置テスト
+
+`Presence Test Control` は手動で開始・停止し、`Presence Test Reply` は
+有効な依頼に対して固定の架空座標 `0, 0` だけを返します。iPhone の位置情報は取得しません。
+返信用が開始や停止を行うことはありません。
+
+1. 2つのショートカットを取り込みます。未署名のPRビルドは取り込まず、署名済みの配布物を使います。
+2. iPhoneの「ファイル」で、非共有の iCloud Drive → Shortcuts フォルダに
+   `presence-test-url.txt`（確認済みのテスト用 Apps Script `/exec` URL、1行）と
+   `presence-test-device-token.txt`（同じ環境の iPhone 用トークン、1行）を置きます。
+   依頼側用のトークンは依頼側の信頼済み端末だけに置き、これらの値を共有・コミットしないでください。
+3. ほかの移動テストをしていないことを確認してから、iPhoneで Control →「テストを開始（15分）」を選びます。
+   依頼側の端末で `python3 tools/presence_test_request.py request` を実行します。トークンは非表示で入力します。
+   表示された `Presence-Test: UUID` の件名を、2分以内に Control →「件名で手動返信テスト」へ渡します。
+4. 依頼側で `python3 tools/presence_test_request.py result` を実行し、同じ依頼IDでダミー応答が一度だけ
+   返ることを確認します。再取得で応答がないことを確認したら、iPhoneの Control で停止します。
+   すでに使用中の移動セッションで開始・停止すると、そのセッションの保留や結果が消えるため、専用のテスト環境を使います。
+5. 手動で通った後、実機でメールの受信を試す場合は、[Appleのメール受信トリガー](https://support.apple.com/guide/shortcuts/communication-triggers-apdd711f9dff/ios)
+   を使い、本人が選んだ送信元・受信先・件名 `Presence-Test:` を絞ります。件名を**テキスト**として
+   Reply に渡せる場合だけ設定します。件名が取得できないときは手動テストまでとし、キャッシュ・クリップボード・直近の依頼で代用しません。
+   ロック中・通話中に動くかはiPhoneで確認します。このリポジトリは自動化を有効にしません。
