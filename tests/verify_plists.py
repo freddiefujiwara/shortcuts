@@ -30,7 +30,7 @@ EXPECTED = {
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
     "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.donki.majica"],
     "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad", "com.canva.canvaeditor"],
-    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM"],
+    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio"],
     "Self-Dev.plist": [
         "com.google.tasks",
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",
