@@ -1,0 +1,57 @@
+#define name Presence Owner Start v2
+#define color blue
+#define glyph car
+#include 'actions/documents'
+#include 'actions/text'
+#include 'actions/web'
+@urlFile = getFile("presence-owner-url.txt")
+@url = trimWhitespace("{@urlFile}")
+@urlMatches = matchText('(?s)^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec$(?!.)', @url)
+@urlCount = count(@urlMatches)
+if @urlCount != 1 {
+    alert("本番のURLとトークンを Presence Owner Setup で設定してください。", "設定を確認")
+    stop()
+}
+@tokenFile = getFile("presence-owner-device-token.txt")
+@token = trimWhitespace("{@tokenFile}")
+@tokenCount = count(@token, "Characters")
+if @tokenCount < 32 {
+    alert("本番のURLとトークンを Presence Owner Setup で設定してください。", "設定を確認")
+    stop()
+}
+
+@wireTokenMatches = matchText('(?s)^[A-Za-z0-9_+./=-]{32,}$(?!.)', @token)
+@wireTokenCount = count(@wireTokenMatches)
+if @wireTokenCount != 1 {
+    alert("本番のURLとトークンを Presence Owner Setup で設定してください。", "設定を確認")
+    stop()
+}
+
+
+confirm("本番で位置の依頼を最大15分間だけ受け付けます。この操作では位置取得・メール送信・シート記録はしません。", "本番の共有を開始")
+// The validated token alphabet makes this raw JSON safe to encode directly.
+@open = text('{')
+@close = text('}')
+@payload = text("{@open}\"action\":\"trip_start\",\"token\":\"{@token}\"{@close}")
+@response = fileRequest("{@url}", "POST", @payload, {"Content-Type":"application/json"})
+@responseText = getText(@response)
+@okMatches = matchText('(?s)^\s*[{]\s*"active"\s*:\s*true\s*,\s*"expiresAt"\s*:\s*"[^"]+"\s*[}]\s*$', @responseText)
+@okCount = count(@okMatches)
+if @okCount == 1 {
+    alert("本番の共有を開始しました。まだ位置は送っていません。", "開始完了")
+    stop()
+}
+@authMatches = matchText('"error"\s*:\s*"Unauthorized[.]"', @responseText)
+@authCount = count(@authMatches)
+if @authCount == 1 {
+    alert("本番APIから認証エラーが返りました。位置は送っていません。", "認証エラー")
+    stop()
+}
+@busyMatches = matchText('"error"\s*:\s*"Busy[.]"', @responseText)
+@busyCount = count(@busyMatches)
+if @busyCount == 1 {
+    alert("本番APIが別の処理を実行中です。位置は送っていません。", "処理中")
+    stop()
+}
+alert("本番APIから想定した応答が返りませんでした。位置は送っていません。", "応答形式エラー")
+stop()
