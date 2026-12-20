@@ -4,7 +4,7 @@
 #include 'actions/documents'
 #include 'actions/text'
 #include 'actions/web'
-#include 'actions/shortcuts'
+#include 'actions/calendar'
 
 menu "ダミー位置テスト（実際の位置情報は使いません）" {
     item "テストを開始（15分）":
@@ -13,8 +13,53 @@ menu "ダミー位置テスト（実際の位置情報は使いません）" {
         @operation = "trip_stop"
     item "件名で手動返信テスト":
         @subject = prompt("Presence-Test: に続くリクエストIDのある件名を貼り付けてください")
-        @reply = run("Presence Test Reply", @subject)
-        output("{@reply}")
+        // Keep hand-run testing independent of shortcuts imported on this iPhone.
+        @matches = matchText('(?s)^Presence-Test: [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$(?!.)', @subject)
+        @matchCount = count(@matches)
+        if @matchCount != 1 {
+            alert("件名を Presence-Test: から1行すべて貼ってください")
+            stop()
+        }
+        @requestId = replaceText("Presence-Test: ", "", @subject)
+
+        // The endpoint and token are set privately by the owner, never provided by email.
+        @manualUrlFile = getFile("presence-test-url.txt")
+        @manualUrl = trimWhitespace("{@manualUrlFile}")
+        @manualUrlMatches = matchText('(?s)^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec$(?!.)', @manualUrl)
+        @manualUrlCount = count(@manualUrlMatches)
+        if @manualUrlCount != 1 {
+            alert("テスト用URLを確認してください")
+            stop()
+        }
+        @manualTokenFile = getFile("presence-test-device-token.txt")
+        @manualToken = trimWhitespace("{@manualTokenFile}")
+        @manualTokenCount = count(@manualToken, "Characters")
+        if @manualTokenCount < 32 {
+            alert("iPhone用のテストトークンを確認してください")
+            stop()
+        }
+
+        @check = jsonRequest("{@manualUrl}", "POST", {"action": "trip_check", "token": "{@manualToken}", "requestId": "{@requestId}"})
+        @checkBody = getDictionary(@check)
+        @pendingField = getValue(@checkBody, "pending")
+        @pending = number(@pendingField)
+        if @pending != 1 {
+            alert("有効な依頼を確認できませんでした。新しい件名で試してください")
+            stop()
+        }
+        @now = currentDate()
+        @capturedAt = formatDate(@now, "Custom", "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+        // The test has no location permission and sends only these fixed fictional coordinates.
+        @submit = jsonRequest("{@manualUrl}", "POST", {"action": "trip_submit", "token": "{@manualToken}", "requestId": "{@requestId}", "latitude": 0, "longitude": 0, "capturedAt": "{@capturedAt}"})
+        @submitBody = getDictionary(@submit)
+        @acceptedField = getValue(@submitBody, "accepted")
+        @accepted = number(@acceptedField)
+        if @accepted == 1 {
+            alert("ダミー応答を送信しました")
+            stop()
+        }
+        alert("ダミー応答の受理を確認できませんでした")
+        stop()
 }
 if @operation != "trip_start" {
     if @operation != "trip_stop" {

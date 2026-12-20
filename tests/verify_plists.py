@@ -37,7 +37,7 @@ EXPECTED = {
     ],
     "Presence Test Control.plist": [
         "presence-test-url.txt", "presence-test-device-token.txt",
-        "trip_start", "trip_stop", "Presence Test Reply",
+        "trip_start", "trip_stop", "Presence-Test:", "trip_check", "trip_submit",
     ],
     "Presence Test Reply.plist": [
         "presence-test-url.txt", "presence-test-device-token.txt",
@@ -72,16 +72,18 @@ FORBIDDEN = [
 ]
 
 
-def verify_trip_reply(actions, failures):
+def verify_trip_reply(actions, failures, manual=False):
     """Inspect the generated Shortcut, not merely the Cherri source."""
     params = lambda a: a.get("WFWorkflowActionParameters", {})
     ident = lambda a: a["WFWorkflowActionIdentifier"]
     request_indices = [i for i, a in enumerate(actions) if ident(a).endswith(".downloadurl")]
-    if len(request_indices) != 2:
-        failures.append("Presence Test Reply: expected only check and submit HTTP actions")
+    if len(request_indices) != (3 if manual else 2):
+        failures.append("Presence test: unexpected number of HTTP actions")
         return
-    first, second = request_indices
-    http = [params(actions[i]) for i in request_indices]
+    first, second = request_indices[:2]
+    if manual and any(ident(a).endswith(".runworkflow") for a in actions):
+        failures.append("Presence Test Control: manual reply must be self-contained")
+    http = [params(actions[i]) for i in request_indices[:2]]
     def fields(p):
         return {f["WFKey"]["Value"]["string"]: f for f in p["WFJSONValues"]["Value"]["WFDictionaryFieldValueItems"]}
     check, submit = map(fields, http)
@@ -124,9 +126,9 @@ def main() -> int:
             continue
         if len(actions) < 1:
             failures.append(f"{path.name}: contains no actions")
-        if path.name == "Presence Test Reply.plist":
+        if path.name in ("Presence Test Reply.plist", "Presence Test Control.plist"):
             try:
-                verify_trip_reply(actions, failures)
+                verify_trip_reply(actions, failures, manual=path.name == "Presence Test Control.plist")
             except (KeyError, TypeError, IndexError, re.error):
                 failures.append(f"{path.name}: unexpected action structure")
         text = raw.decode("utf-8", errors="ignore")
