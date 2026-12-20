@@ -43,6 +43,15 @@ EXPECTED = {
         "presence-test-url.txt", "presence-test-device-token.txt",
         "Presence-Test:", "trip_check", "trip_submit", "capturedAt",
     ],
+    "Presence Location Once Owner.plist": [
+        "presence-owner-url.txt", "presence-owner-device-token.txt",
+        "Presence-Location:", "trip_check", "trip_submit", "capturedAt",
+        "is.workflow.actions.getcurrentlocation",
+    ],
+    "Presence Owner Start v2.plist": [
+        "presence-owner-url.txt", "presence-owner-device-token.txt",
+        "trip_start",
+    ],
     "Silent On.plist": ["SetSilentModeAction"],
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
@@ -51,12 +60,20 @@ EXPECTED = {
 EXACT_COUNTS = {
     "iMessage to Gmail.plist": {"imessage_ingest": 1},
     "Presence Test Reply.plist": {"trip_check": 1, "trip_submit": 1},
+    "Presence Location Once Owner.plist": {"trip_check": 2, "trip_submit": 1},
+    "Presence Owner Start v2.plist": {"trip_start": 1},
 }
 
 # Strings that must not appear (removed features staying removed).
 ABSENT = {
     "Photo&Video.plist": ["Picnic"],
     "Presence Test Reply.plist": ["trip_start", "trip_stop", "is.workflow.actions.location", "is.workflow.actions.sendemail"],
+    "Presence Location Once Owner.plist": ["trip_start", "trip_stop", "is.workflow.actions.sendemail"],
+    "Presence Owner Start v2.plist": [
+        "trip_check", "trip_submit",
+        "is.workflow.actions.getcurrentlocation",
+        "is.workflow.actions.properties.locations",
+    ],
 }
 
 # Patterns that must never appear in any compiled shortcut: template
