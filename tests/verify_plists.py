@@ -47,6 +47,7 @@ EXPECTED = {
         "presence-owner-url.txt", "presence-owner-device-token.txt",
         "Presence-Location:", "trip_check", "trip_submit", "capturedAt",
         "is.workflow.actions.getcurrentlocation",
+        "Presence起動エラー", "依頼が有効ではないため止めました",
     ],
     "Presence Owner Start v2.plist": [
         "presence-owner-url.txt", "presence-owner-device-token.txt",
