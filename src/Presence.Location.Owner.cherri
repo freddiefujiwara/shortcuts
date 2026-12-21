@@ -45,14 +45,6 @@ if @wireTokenCount != 1 {
 if @pending != 1 {
     stop()
 }
-confirm("現在地を一度だけ取得し、本人専用のPresenceに送ります。", "現在地を1回共有")
-@checkAgain = jsonRequest("{@url}", "POST", {"action": "trip_check", "token": "{@token}", "requestId": "{@requestId}"})
-@checkAgainBody = getDictionary(@checkAgain)
-@pendingAgainField = getValue(@checkAgainBody, "pending")
-@pendingAgain = number(@pendingAgainField)
-if @pendingAgain != 1 {
-    stop()
-}
 @location = getCurrentLocation()
 @locationCount = count(@location)
 if @locationCount != 1 {
@@ -94,8 +86,5 @@ if @lonCount != 1 {
 @submitBody = getDictionary(@submit)
 @acceptedField = getValue(@submitBody, "accepted")
 @accepted = number(@acceptedField)
-if @accepted == 1 {
-    output("実位置テストの応答を送信しました")
-}
 stop()
 
