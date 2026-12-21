@@ -60,12 +60,11 @@ as StatusBoard in December 2026.
 ## Presence Location Once Owner
 
 `Presence Location Once Owner` は、件名 `Presence-Location: UUID` の
-メールで起動する自動化から件名をテキストで受け取り、本人が確認した
-場合だけ現在地を1回取得して presence-gas へ送ります。受付の開始・
+メールで起動する自動化から件名をテキストで受け取り、ポップアップ
+なしで現在地を1回取得して presence-gas へ送ります。受付の開始・
 停止は /presence 側で行います。
 
 iPhoneの「ファイル」で、非共有の iCloud Drive → Shortcuts フォルダに
 `presence-owner-url.txt`（presence-gas 本番の端末用 `/exec` URL、1行）と
 `presence-owner-device-token.txt`（端末用トークン、1行）を置きます。
-これらの値を共有・コミットしないでください。止まった理由は
-「Presence起動エラー」の表示で分かります。
+これらの値を共有・コミットしないでください。

@@ -13,7 +13,6 @@
 @matches = matchText('(?s)^Presence-Location: [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$(?!.)', @subject)
 @matchCount = count(@matches)
 if @matchCount != 1 {
-    alert("件名がPresence-Location形式ではないため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @requestId = replaceText("Presence-Location: ", "", @subject)
@@ -24,21 +23,18 @@ if @matchCount != 1 {
 @urlMatches = matchText('(?s)^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec$(?!.)', @url)
 @urlCount = count(@urlMatches)
 if @urlCount != 1 {
-    alert("presence-owner-url.txtのURLが正しくないため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @tokenFile = getFile("presence-owner-device-token.txt")
 @token = trimWhitespace("{@tokenFile}")
 @tokenCount = count(@token, "Characters")
 if @tokenCount < 32 {
-    alert("presence-owner-device-token.txtが短いため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 
 @wireTokenMatches = matchText('(?s)^[A-Za-z0-9_+./=-]{32,}$(?!.)', @token)
 @wireTokenCount = count(@wireTokenMatches)
 if @wireTokenCount != 1 {
-    alert("presence-owner-device-token.txtの形式が正しくないため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 
@@ -47,22 +43,11 @@ if @wireTokenCount != 1 {
 @pendingField = getValue(@checkBody, "pending")
 @pending = number(@pendingField)
 if @pending != 1 {
-    alert("依頼が有効ではないため止めました。受付が開いているか、期限切れでないか確認してください。位置は送っていません。", "Presence起動エラー")
-    stop()
-}
-confirm("現在地を一度だけ取得し、本人専用のPresenceに送ります。", "現在地を1回共有")
-@checkAgain = jsonRequest("{@url}", "POST", {"action": "trip_check", "token": "{@token}", "requestId": "{@requestId}"})
-@checkAgainBody = getDictionary(@checkAgain)
-@pendingAgainField = getValue(@checkAgainBody, "pending")
-@pendingAgain = number(@pendingAgainField)
-if @pendingAgain != 1 {
-    alert("確認中に依頼の期限が切れたため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @location = getCurrentLocation()
 @locationCount = count(@location)
 if @locationCount != 1 {
-    alert("現在地を取得できなかったため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @latitudeDetail = getLocationDetail(@location, "Latitude")
@@ -70,11 +55,9 @@ if @locationCount != 1 {
 @latitudeDetailCount = count(@latitudeDetail)
 @longitudeDetailCount = count(@longitudeDetail)
 if @latitudeDetailCount != 1 {
-    alert("現在地の緯度を取得できなかったため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 if @longitudeDetailCount != 1 {
-    alert("現在地の経度を取得できなかったため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @latitudeValue = number(@latitudeDetail)
@@ -88,11 +71,9 @@ if @longitudeDetailCount != 1 {
 @latCount = count(@latMatches)
 @lonCount = count(@lonMatches)
 if @latCount != 1 {
-    alert("緯度の形式が正しくないため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 if @lonCount != 1 {
-    alert("経度の形式が正しくないため止めました。位置は送っていません。", "Presence起動エラー")
     stop()
 }
 @now = currentDate()
@@ -105,10 +86,5 @@ if @lonCount != 1 {
 @submitBody = getDictionary(@submit)
 @acceptedField = getValue(@submitBody, "accepted")
 @accepted = number(@acceptedField)
-if @accepted == 1 {
-    output("実位置テストの応答を送信しました")
-    stop()
-}
-alert("位置の送信が受け付けられませんでした。", "Presence起動エラー")
 stop()
 

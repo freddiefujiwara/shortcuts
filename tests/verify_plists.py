@@ -39,7 +39,6 @@ EXPECTED = {
         "presence-owner-url.txt", "presence-owner-device-token.txt",
         "Presence-Location:", "trip_check", "trip_submit", "capturedAt",
         "is.workflow.actions.getcurrentlocation",
-        "Presence起動エラー", "依頼が有効ではないため止めました",
     ],
     "Silent On.plist": ["SetSilentModeAction"],
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
@@ -48,7 +47,7 @@ EXPECTED = {
 # Strings that must appear an exact number of times.
 EXACT_COUNTS = {
     "iMessage to Gmail.plist": {"imessage_ingest": 1},
-    "Presence Location Once Owner.plist": {"trip_check": 2, "trip_submit": 1},
+    "Presence Location Once Owner.plist": {"trip_check": 1, "trip_submit": 1},
 }
 
 # Strings that must not appear (removed features staying removed).
