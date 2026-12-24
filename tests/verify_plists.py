@@ -28,7 +28,7 @@ EXPECTED = {
     "Home control.plist": ["ha-url.txt", "tv-url.txt"],
     "Leave Check.plist": ["出発チェック"],
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
-    "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.donki.majica"],
+    "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.apple.Passbook", "jp.co.rakuten-bank.sapp.rbapp", "jp.co.netbk.netbanking", "com.donki.majica"],
     "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad", "com.canva.canvaeditor"],
     "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio"],
     "Self-Dev.plist": [
