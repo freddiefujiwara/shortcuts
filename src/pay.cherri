@@ -17,6 +17,12 @@ menu "Which one?" {
         openApp("com.moneyforward.moneyfwd")
     item "イオンお買い物":
         openApp("jp.aeonretail.aeon-coupon")
+    item "Wallet":
+        openApp("com.apple.Passbook")
+    item "楽天銀行":
+        openApp("jp.co.rakuten-bank.sapp.rbapp")
+    item "ドコモの銀行":
+        openApp("jp.co.netbk.netbanking")
     item "楽天家計簿":
         openApp("jp.co.rakuten.personal-finance")
     item "iGrow":
