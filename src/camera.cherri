@@ -1,0 +1,5 @@
+#define name Camera
+#define color green
+#define glyph camera
+
+openApp("com.apple.camera")
