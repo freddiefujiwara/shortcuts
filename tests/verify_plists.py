@@ -31,7 +31,7 @@ EXPECTED = {
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
     "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.apple.Passbook", "jp.co.rakuten-bank.sapp.rbapp", "jp.co.netbk.netbanking", "com.donki.majica"],
     "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad", "com.canva.canvaeditor"],
-    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio"],
+    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio", "viber://"],
     "Self-Dev.plist": [
         "com.google.tasks",
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",

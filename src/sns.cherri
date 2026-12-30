@@ -25,6 +25,9 @@ menu "Which one?" {
         openApp("com.xingin.discover")
     item "room":
         openApp("jp.co.rakuten.ROOM")
+    item "Viber":
+        // Cherri 2.4 requires three bundle-ID segments; Viber uses two.
+        openURL("viber://")
     item "Slack":
         openApp("com.tinyspeck.chatlyio")
 }

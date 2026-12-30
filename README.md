@@ -49,7 +49,7 @@ Most shortcuts here are simple menus. You tap the shortcut, choose a name from t
 | `src/self-dev.cherri` | Self-Dev | A menu of tools for making and checking my own web sites and apps: GitHub, Termius, ChatGPT, Safari, Google Drive, and my test web page. |
 | `src/development.cherri` | Development | The same menu as Self-Dev: GitHub, Termius, ChatGPT, Safari, Google Drive, and my test web page. It is a second copy with a different name and icon. |
 | `src/mobility.cherri` | Mobility | A menu for going out: Google Maps, HelloCycling (bike share), Times Car (car share), PASMO, GO (taxi), and LUUP (e-scooter share). |
-| `src/sns.cherri` | SNS | A menu of social media apps: X, Instagram, Facebook, Threads, YouTube, LinkedIn, TikTok, and Discord. It also opens my Reader web page. |
+| `src/sns.cherri` | SNS | A menu of social media apps: X, Instagram, Facebook, Threads, YouTube, LinkedIn, TikTok, WeChat, Xiaohongshu, Rakuten ROOM, Viber, and Slack. |
 | `src/photo-and-video.cherri` | Photo&Video | A menu for photos and recordings: Apple Photos, Preview, Google Photos, Voice Memos, and the Picnic camera app. |
 | `src/food-and-health.cherri` | Food&health | A menu for food and health: Coke ON, wellcne, Digisma, Rakuten Healthcare, the Aeon online supermarket page, and Yoyakusuri (an app for booking medicine). |
 | `src/home-control.cherri` | Home control | A menu for things at home. It reads the ha.ze.gs and tv.ze.gs magic links from `ha-url.txt` and `tv-url.txt` in the Shortcuts folder in iCloud Drive, so the links are not in this repository. It also opens apps like Google Home, SwitchBot, and IKEA Home smart. |
