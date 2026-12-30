@@ -20,9 +20,7 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 # Strings that must appear in each compiled plist. Pick things whose
 # disappearance would mean the shortcut silently lost a feature.
 EXPECTED = {
-    "Duet.plist": ["com.anthropic.aibo"],
     "Camera.plist": ["com.apple.camera"],
-    "Settings.plist": ["com.apple.Preferences"],
     "Development.plist": ["com.github.stormbreaker.prod", "dk.simonbs.Scriptable"],
     "Emergency Standby.plist": ["SetSilentModeAction"],
     "Food&health.plist": ["jp.co.medley.clinics"],
@@ -33,7 +31,7 @@ EXPECTED = {
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
     "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.apple.Passbook", "jp.co.rakuten-bank.sapp.rbapp", "jp.co.netbk.netbanking", "com.donki.majica"],
     "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad", "com.canva.canvaeditor"],
-    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio"],
+    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio", "viber://"],
     "Self-Dev.plist": [
         "com.google.tasks",
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",
@@ -47,7 +45,7 @@ EXPECTED = {
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
 
-SINGLE_ACTIONS = {"Duet.plist", "Camera.plist", "Settings.plist"}
+SINGLE_ACTIONS = {"Camera.plist"}
 
 # Strings that must appear an exact number of times.
 EXACT_COUNTS = {

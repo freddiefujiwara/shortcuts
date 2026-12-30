@@ -1,5 +1,0 @@
-#define name Duet
-#define color gray
-#define glyph atom
-
-openApp("com.anthropic.aibo")
