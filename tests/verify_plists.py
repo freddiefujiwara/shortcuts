@@ -20,6 +20,9 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 # Strings that must appear in each compiled plist. Pick things whose
 # disappearance would mean the shortcut silently lost a feature.
 EXPECTED = {
+    "Duet.plist": ["com.anthropic.aibo"],
+    "Camera.plist": ["com.apple.camera"],
+    "Settings.plist": ["com.apple.Preferences"],
     "Development.plist": ["com.github.stormbreaker.prod", "dk.simonbs.Scriptable"],
     "Emergency Standby.plist": ["SetSilentModeAction"],
     "Food&health.plist": ["jp.co.medley.clinics"],
@@ -43,6 +46,8 @@ EXPECTED = {
     "Silent On.plist": ["SetSilentModeAction"],
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
+
+SINGLE_ACTIONS = {"Duet.plist", "Camera.plist", "Settings.plist"}
 
 # Strings that must appear an exact number of times.
 EXACT_COUNTS = {
@@ -86,6 +91,8 @@ def main() -> int:
             continue
         if len(actions) < 1:
             failures.append(f"{path.name}: contains no actions")
+        if path.name in SINGLE_ACTIONS and (len(actions) != 1 or actions[0].get("WFWorkflowActionIdentifier") != "is.workflow.actions.openapp"):
+            failures.append(f"{path.name}: expected exactly one Open App action")
         text = raw.decode("utf-8", errors="ignore")
         for needle in EXPECTED.get(path.name, []):
             if needle not in text:

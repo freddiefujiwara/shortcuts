@@ -1,0 +1,5 @@
+#define name Settings
+#define color gray
+#define glyph pc
+
+openApp("com.apple.Preferences")

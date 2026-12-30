@@ -38,6 +38,8 @@ sometimes slow or fails for a short time. Signing runs in
 
 ## What each shortcut does
 
+`Duet`, `Camera`, and `Settings` open the named app with one action. Use them from Faceboard Widget when a direct app URL is not available.
+
 Most shortcuts here are simple menus. You tap the shortcut, choose a name from the list, and that app or web page opens.
 
 | File | Shortcut name | What it does |
