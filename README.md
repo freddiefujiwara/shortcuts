@@ -12,7 +12,12 @@ The source files are the master copy. If you want to change a shortcut, you edit
 
 ## How to build
 
-You need the Cherri compiler (Linux / macOS).
+You need Git, Python 3, Go, and the Cherri compiler (Linux / macOS). Install the pinned compiler with the Viber bundle ID fix:
+
+```sh
+bash scripts/install-cherri.sh /tmp/cherri-bin
+export PATH="/tmp/cherri-bin:$PATH"
+```
 
 ```sh
 make build

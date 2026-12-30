@@ -31,7 +31,7 @@ EXPECTED = {
     "Mobility.plist": ["jp.hellocycling.HELLOCYCLING"],
     "Pay.plist": ["jp.co.rakuten.pay.shopper", "com.apple.Passbook", "jp.co.rakuten-bank.sapp.rbapp", "jp.co.netbk.netbanking", "com.donki.majica"],
     "Photo&Video.plist": ["com.apple.mobileslideshow", "com.headset.Shokz", "com.niksoftware.snapseedforipad", "com.canva.canvaeditor"],
-    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio", "viber://"],
+    "SNS.plist": ["com.burbn.instagram", "jp.co.rakuten.ROOM", "com.tinyspeck.chatlyio", "com.viber"],
     "Self-Dev.plist": [
         "com.google.tasks",
         "https://github.com/freddiefujiwara/shortcuts/releases/tag/latest",
@@ -91,6 +91,10 @@ def main() -> int:
             failures.append(f"{path.name}: contains no actions")
         if path.name in SINGLE_ACTIONS and (len(actions) != 1 or actions[0].get("WFWorkflowActionIdentifier") != "is.workflow.actions.openapp"):
             failures.append(f"{path.name}: expected exactly one Open App action")
+        if path.name == "SNS.plist":
+            viber = [a for a in actions if a.get("WFWorkflowActionParameters", {}).get("WFAppIdentifier") == "com.viber"]
+            if viber != [{"WFWorkflowActionIdentifier": "is.workflow.actions.openapp", "WFWorkflowActionParameters": {"WFAppIdentifier": "com.viber", "WFSelectedApp": {"BundleIdentifier": "com.viber"}}}]:
+                failures.append("SNS.plist: expected native Viber Open App action")
         text = raw.decode("utf-8", errors="ignore")
         for needle in EXPECTED.get(path.name, []):
             if needle not in text:
