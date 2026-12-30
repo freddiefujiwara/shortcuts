@@ -20,9 +20,7 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 # Strings that must appear in each compiled plist. Pick things whose
 # disappearance would mean the shortcut silently lost a feature.
 EXPECTED = {
-    "Duet.plist": ["com.anthropic.aibo"],
     "Camera.plist": ["com.apple.camera"],
-    "Settings.plist": ["com.apple.Preferences"],
     "Development.plist": ["com.github.stormbreaker.prod", "dk.simonbs.Scriptable"],
     "Emergency Standby.plist": ["SetSilentModeAction"],
     "Food&health.plist": ["jp.co.medley.clinics"],
@@ -47,7 +45,7 @@ EXPECTED = {
     "iMessage to Gmail.plist": ["imessage-token.txt", "imessage-exclude.txt"],
 }
 
-SINGLE_ACTIONS = {"Duet.plist", "Camera.plist", "Settings.plist"}
+SINGLE_ACTIONS = {"Camera.plist"}
 
 # Strings that must appear an exact number of times.
 EXACT_COUNTS = {

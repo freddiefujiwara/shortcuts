@@ -38,7 +38,7 @@ sometimes slow or fails for a short time. Signing runs in
 
 ## What each shortcut does
 
-`Duet`, `Camera`, and `Settings` open the named app with one action. Use them from Faceboard Widget when a direct app URL is not available.
+`Camera` opens the iPhone Camera app with one action. Faceboard Widget uses this shortcut because its direct Camera URL did not work. Duet and Settings open directly from Faceboard Widget.
 
 Most shortcuts here are simple menus. You tap the shortcut, choose a name from the list, and that app or web page opens.
 
